@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام تتبع مشاكل التطبيقات</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>نظام تتبع المشاكل</h1>
+            <p>تابع مشاكل تطبيقات الكابتن والمستخدم</p>
+        </header>
+
+        <div id="daily-check-container"></div>
+
+        <div class="card">
+            <h2 id="form-title">تسجيل مشكلة جديدة</h2>
+            <form id="issue-form">
+                <div class="form-group">
+                    <label for="title">عنوان المشكلة</label>
+                    <input type="text" id="title" required placeholder="مثال: تكرار الرحلة ....">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">شرح المشكلة</label>
+                    <textarea id="description" rows="4" required placeholder="اشرح نوع المشكلة ...."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>التطبيق</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="appType" value="المستخدم"> المستخدم
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="appType" value="الكابتن"> الكابتن
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>نوع الجهاز</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="deviceType" value="Android"> Android
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="deviceType" value="iOS"> iOS
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="image">صورة</label>
+                    <input type="file" id="image" accept="image/*">
+                </div>
+
+                <button type="submit" id="submit-btn">إضافة المشكلة</button>
+                <button type="button" id="cancel-edit-btn"
+                    style="display:none; background-color: #6b7280; margin-top: 0.5rem;">إلغاء التعديل</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2>قائمة المشاكل</h2>
+                <button id="generate-report-btn" class="btn-sm" style="width: auto; background-color: #10b981;">إنشاء
+                    تقرير PDF</button>
+            </div>
+            <div id="issues-list" class="issue-list">
+                <!-- Issues will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=3"></script>
+</body>
+
+</html>
